@@ -2,10 +2,10 @@ name: CI
 
 # phasm-stego: scoped to the `master` mirror branch only. Cisco's full
 # multi-platform matrix runs when we fast-forward `master` to a newer
-# Cisco tag (rare, voluntary). Pushes to `phasm-stego` are exercised
-# by `.github/workflows/phasm-stego-ci.yml` instead — narrower, no
-# artifact uploads, no fuzzing. Master ↔ phasm-stego separation keeps
-# upstream's CI semantically valid on its own branch.
+# Cisco tag (rare, voluntary). Pushes to the phasm version branches
+# (`phasm-2.7.0`, …) are exercised by `.github/workflows/phasm-stego-ci.yml`
+# instead — narrower, no artifact uploads, no fuzzing. The master ↔ phasm
+# branch separation keeps upstream's CI semantically valid on its own branch.
 on:
   push:
     branches: [master]

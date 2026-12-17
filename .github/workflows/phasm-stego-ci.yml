@@ -1,5 +1,7 @@
-# phasm-stego CI — runs on every push or PR targeting the phasm-stego
-# branch. Verifies:
+# phasm-stego CI — runs on every push or PR targeting a phasm version
+# branch (phasm-<upstream version>, e.g. phasm-2.7.0). The old
+# phasm-stego branch is frozen (the paper-v3.1 tag pins its commits) and
+# is not built here. Verifies:
 #   1. The phasm-stego patches apply cleanly and build on Linux x86_64 +
 #      macOS arm64 with meson+ninja.
 #   2. OpenH264's bundled gtest suite (`meson test`) still passes — our
@@ -27,9 +29,9 @@ name: phasm-stego CI
 
 on:
   push:
-    branches: [phasm-stego]
+    branches: ['phasm-[0-9]*']
   pull_request:
-    branches: [phasm-stego]
+    branches: ['phasm-[0-9]*']
 
 # Cancel in-flight runs when a newer commit lands on the same ref.
 concurrency:
